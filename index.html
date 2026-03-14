@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexFlow Evaluate | Premium Assessment</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main id="landing-page" class="view active">
+        <nav class="top-nav flex-between">
+            <div class="brand">
+                <i class="fa-solid fa-terminal text-primary"></i> NexFlow
+            </div>
+            <button id="btn-nav-leaderboard" class="btn-outline">View Rankings</button>
+        </nav>
+
+        <header class="hero-section text-center">
+            <div class="badge-subtle mb-4">Interactive Quiz Engine</div>
+            <h1 class="hero-title">Advanced <span class="text-primary">Quiz Practice.</span></h1>
+            <p class="hero-subtitle mb-4 text-muted">A distraction-free, proctored environment designed to test your
+                coding
+                logic, framework knowledge, and problem-solving skills.</p>
+            <button id="btn-hero-start" class="btn-primary btn-large mt-4">
+                Start Practice <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+            </button>
+        </header>
+
+        <section class="landing-section container">
+            <h2 class="section-title text-center mb-4">Platform Capabilities</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-shield-halved text-danger feature-icon"></i>
+                    <h3 class="mb-2">Strict Proctoring</h3>
+                    <p class="text-sm text-muted">Advanced tab-switch and fullscreen monitoring. Violations trigger
+                        custom UI warnings, terminating the session after 3 strikes.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-shuffle text-primary feature-icon"></i>
+                    <h3 class="mb-2">Dynamic Generation</h3>
+                    <p class="text-sm text-muted">Pulls random questions from a secure logic pool, ensuring a unique
+                        assessment for every single session.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-globe text-main feature-icon"></i>
+                    <h3 class="mb-2">Global Sync</h3>
+                    <p class="text-sm text-muted">Real-time leaderboard tracking. Watch rankings shift instantly as
+                        candidates complete their evaluations globally.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-section container">
+            <h2 class="section-title text-center mb-4">Workflow Execution</h2>
+            <div class="workflow-grid">
+                <div class="step-card">
+                    <span class="step-num">01</span>
+                    <h3 class="mb-2">Register</h3>
+                    <p class="text-sm text-muted">Generate a secure session token with your credentials.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">02</span>
+                    <h3 class="mb-2">Focus</h3>
+                    <p class="text-sm text-muted">Enter the locked, distraction-free workspace.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">03</span>
+                    <h3 class="mb-2">Rank</h3>
+                    <p class="text-sm text-muted">Secure your spot on the live global leaderboard.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <div class="flex-between container">
+                <div class="brand text-muted"><i class="fa-solid fa-terminal text-primary"></i> NexFlow</div>
+                <p class="text-sm text-muted">&copy; 2026 NexFlow Systems. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+    <main id="dashboard-page" class="view hidden">
+        <nav class="top-nav flex-between">
+            <div class="brand"><i class="fa-solid fa-terminal text-primary"></i> NexFlow</div>
+            <button id="btn-back-home" class="btn-outline"><i class="fa-solid fa-house"></i> Home</button>
+        </nav>
+        <section class="landing-section container">
+            <div class="text-center mb-4">
+                <h1 class="hero-title text-primary" style="font-size: 2.5rem;">Global Leaderboard</h1>
+            </div>
+            <div class="table-container p-0">
+                <table class="modern-table w-100">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Candidate</th>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="quiz-environment" class="quiz-layout hidden">
+        <aside class="quiz-sidebar">
+            <div class="sidebar-header">
+                <h3>Quiz (20)</h3>
+            </div>
+            <div id="question-nav-grid" class="nav-grid">
+            </div>
+            <div class="sidebar-footer">
+                <div class="candidate-info text-sm text-muted">
+                    <i class="fa-solid fa-user-astronaut"></i> <span id="quiz-active-user"></span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="quiz-main">
+            <header class="quiz-header flex-between">
+                <div class="q-title font-bold text-muted text-sm" style="letter-spacing: 1px;">
+                    QUESTION <span id="q-index">1</span>
+                </div>
+                <div class="quiz-controls flex-gap">
+                    <div class="timer-display mono" id="timer-box">
+                        <i class="fa-regular fa-clock"></i> <span id="time-left">10:00</span>
+                    </div>
+                    <button id="btn-fullscreen" class="btn-icon" title="Toggle Fullscreen"><i
+                            class="fa-solid fa-expand"></i></button>
+                    <button id="btn-leave-quiz" class="btn-outline-danger">Leave</button>
+                </div>
+            </header>
+
+            <div class="quiz-content">
+                <div class="question-box mb-4">
+                    <h2 id="q-text" class="question-text text-main">Loading question...</h2>
+                </div>
+
+                <div id="options-grid" class="options-2x2 mb-4">
+                </div>
+
+                <div id="explanation-box" class="explanation-container hidden">
+                    <p id="feedback-text" class="mb-2 font-bold"></p>
+                    <div class="explanation-card">
+                        <h4 class="text-muted mb-2 text-sm">Explanation</h4>
+                        <p id="explanation-text" class="text-main text-sm">Loading explanation...</p>
+                    </div>
+                </div>
+
+                <div id="warning-tracker" class="text-danger mt-4 hidden text-sm font-bold">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Warnings: <span id="warning-count">0</span>/3
+                </div>
+            </div>
+
+            <footer class="quiz-footer flex-between">
+                <button id="btn-prev-q" class="btn-outline">Previous</button>
+
+                <div class="flex-gap">
+                    <button id="btn-submit-answer" class="btn-primary" disabled>Submit</button>
+                    <button id="btn-next-q" class="btn-outline" disabled>Next</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <div id="system-modals" class="modal-backdrop hidden">
+        <div id="modal-reg" class="modal-card hidden">
+            <h2 class="mb-4">Session Initialization</h2>
+            <div class="input-group mb-4">
+                <label>Full Name</label>
+                <input type="text" id="input-name" placeholder="John Doe" autocomplete="off">
+            </div>
+            <div class="input-group mb-4">
+                <label>Registration ID</label>
+                <input type="text" id="input-reg" placeholder="CS-2026-001" autocomplete="off">
+            </div>
+            <div class="flex-gap mt-4">
+                <button class="btn-outline w-100 btn-close-modals">Cancel</button>
+                <button id="btn-proceed-rules" class="btn-primary w-100">Next</button>
+            </div>
+        </div>
+
+        <div id="modal-rules" class="modal-card hidden">
+            <h2 class="mb-4 text-warning"><i class="fa-solid fa-shield-halved"></i> Security Protocols</h2>
+            <ul class="text-muted text-sm mb-4" style="line-height: 1.8; padding-left: 20px;">
+                <li>The environment forces <strong>Full-Screen mode</strong>.</li>
+                <li>Tab switching or exiting full-screen triggers a warning.</li>
+                <li><strong>3 warnings</strong> results in automatic termination.</li>
+            </ul>
+            <div class="flex-gap">
+                <button class="btn-outline w-100 btn-close-modals">Cancel</button>
+                <button id="btn-start-quiz" class="btn-primary w-100">I Agree, Start</button>
+            </div>
+        </div>
+
+        <div id="modal-results" class="modal-card text-center hidden">
+            <div class="text-primary mb-2" style="font-size: 3rem;"><i class="fa-solid fa-award"></i></div>
+            <h2 class="mb-2">Evaluation Complete</h2>
+            <p id="result-feedback" class="text-muted text-sm mb-4"></p>
+            <div class="score-circle mb-4">
+                <span id="final-score" style="font-size: 3rem; font-weight: bold;">0</span>
+                <span class="text-muted">/ 20</span>
+            </div>
+            <button id="btn-close-results" class="btn-primary w-100">View Leaderboard</button>
+        </div>
+
+        <div id="modal-custom-alert" class="modal-card text-center hidden">
+            <h3 id="alert-title" class="mb-2 text-warning">Warning</h3>
+            <p id="alert-message" class="text-muted text-sm mb-4">Message</p>
+            <button id="btn-alert-ok" class="btn-outline w-100">Acknowledge</button>
+        </div>
+
+        <div id="modal-custom-confirm" class="modal-card text-center hidden">
+            <h3 id="confirm-title" class="mb-2">Are you sure?</h3>
+            <p id="confirm-message" class="text-muted text-sm mb-4">Message</p>
+            <div class="flex-gap">
+                <button id="btn-confirm-no" class="btn-outline w-100">Cancel</button>
+                <button id="btn-confirm-yes" class="btn-primary w-100"
+                    style="background:var(--danger); border-color:var(--danger);">Proceed</button>
+            </div>
+        </div>
+    </div>
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
