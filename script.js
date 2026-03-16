@@ -256,7 +256,8 @@ function loadQuestion(index) {
       if (appState.userSelections[index] === idx) div.classList.add("selected");
     }
 
-    div.innerHTML = `<div class="radio-circle"></div> <span>${opt}</span>`;
+    div.innerHTML = `<div class="radio-circle"></div> <span class="opt-text"></span>`;
+    div.querySelector(".opt-text").textContent = opt; // Safe from HTML injection
     div.onclick = () => selectOption(idx, div);
     grid.appendChild(div);
   });
