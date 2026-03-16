@@ -1,4 +1,3 @@
-// questions.js
 const questionsDatabase = [
   // ==========================================
   // EASY (34 Questions)
@@ -18,7 +17,7 @@ const questionsDatabase = [
   },
   {
     question: "Which HTML tag is used to define an internal style sheet?",
-    options: ["<script>", "<css>", "<style>", "<link>"],
+    options: ["&lt;script&gt;", "&lt;css&gt;", "&lt;style&gt;", "&lt;link&gt;"],
     correctIndex: 2,
     difficulty: "Easy",
     explanation:
@@ -35,14 +34,14 @@ const questionsDatabase = [
   },
   {
     question: "Choose the correct HTML element for the largest heading:",
-    options: ["<heading>", "<h6>", "<head>", "<h1>"],
+    options: ["&lt;heading&gt;", "&lt;h6&gt;", "&lt;head&gt;", "&lt;h1&gt;"],
     correctIndex: 3,
     difficulty: "Easy",
     explanation: "<h1> defines the most important and largest heading in HTML.",
   },
   {
     question: "Which HTML element is used to insert a line break?",
-    options: ["<break>", "<lb>", "<br>", "<hr>"],
+    options: ["&lt;break&gt;", "&lt;lb&gt;", "&lt;br&gt;", "&lt;hr&gt;"],
     correctIndex: 2,
     difficulty: "Easy",
     explanation:
@@ -63,7 +62,7 @@ const questionsDatabase = [
   },
   {
     question: "Which HTML tag is used to make a text bold?",
-    options: ["<b>", "<bold>", "<important>", "<i>"],
+    options: ["&lt;b&gt;", "&lt;bold&gt;", "&lt;important&gt;", "&lt;i&gt;"],
     correctIndex: 0,
     difficulty: "Easy",
     explanation:
@@ -112,7 +111,7 @@ const questionsDatabase = [
     options: [
       "p {font-weight: bold;}",
       "p {text-size: bold;}",
-      "<p style='font-size:bold'>",
+      "&lt;p style='font-size:bold'&gt;",
       "p {font-style: bold;}",
     ],
     correctIndex: 0,
@@ -122,7 +121,12 @@ const questionsDatabase = [
   },
   {
     question: "Inside which HTML element do we put the JavaScript?",
-    options: ["<js>", "<scripting>", "<script>", "<javascript>"],
+    options: [
+      "&lt;js&gt;",
+      "&lt;scripting&gt;",
+      "&lt;script&gt;",
+      "&lt;javascript&gt;",
+    ],
     correctIndex: 2,
     difficulty: "Easy",
     explanation:
@@ -132,10 +136,10 @@ const questionsDatabase = [
     question:
       "What is the correct syntax for referring to an external script called 'app.js'?",
     options: [
-      "<script href='app.js'>",
-      "<script name='app.js'>",
-      "<script src='app.js'>",
-      "<link src='app.js'>",
+      "&lt;script href='app.js'&gt;",
+      "&lt;script name='app.js'&gt;",
+      "&lt;script src='app.js'&gt;",
+      "&lt;link src='app.js'&gt;",
     ],
     correctIndex: 2,
     difficulty: "Easy",
@@ -287,7 +291,7 @@ const questionsDatabase = [
   },
   {
     question: "Which HTML tag is used for an unordered list?",
-    options: ["<ol>", "<ul>", "<li>", "<list>"],
+    options: ["&lt;ol&gt;", "&lt;ul&gt;", "&lt;li&gt;", "&lt;list&gt;"],
     correctIndex: 1,
     difficulty: "Easy",
     explanation: "<ul> defines an unordered (bulleted) list.",
@@ -295,10 +299,10 @@ const questionsDatabase = [
   {
     question: "What is the correct HTML for making a checkbox?",
     options: [
-      "<checkbox>",
-      "<input type='checkbox'>",
-      "<input type='check'>",
-      "<check>",
+      "&lt;checkbox&gt;",
+      "&lt;input type='checkbox'&gt;",
+      "&lt;input type='check'&gt;",
+      "&lt;check&gt;",
     ],
     correctIndex: 1,
     difficulty: "Easy",
@@ -348,7 +352,12 @@ const questionsDatabase = [
   },
   {
     question: "Which tag is used to create a dropdown list in HTML?",
-    options: ["<list>", "<dropdown>", "<select>", "<input type='dropdown'>"],
+    options: [
+      "&lt;list&gt;",
+      "&lt;dropdown&gt;",
+      "&lt;select&gt;",
+      "&lt;input type='dropdown'&gt;",
+    ],
     correctIndex: 2,
     difficulty: "Easy",
     explanation: "The <select> element is used to create a drop-down list.",
@@ -423,7 +432,12 @@ const questionsDatabase = [
   },
   {
     question: "Which tag is used to embed a video in HTML5?",
-    options: ["<movie>", "<media>", "<video>", "<embed>"],
+    options: [
+      "&lt;movie&gt;",
+      "&lt;media&gt;",
+      "&lt;video&gt;",
+      "&lt;embed&gt;",
+    ],
     correctIndex: 2,
     difficulty: "Medium",
     explanation:
@@ -493,7 +507,12 @@ const questionsDatabase = [
   {
     question:
       "Which HTML5 semantic element is used to define a standalone piece of content?",
-    options: ["<section>", "<div>", "<article>", "<aside>"],
+    options: [
+      "&lt;section&gt;",
+      "&lt;div&gt;",
+      "&lt;article&gt;",
+      "&lt;aside&gt;",
+    ],
     correctIndex: 2,
     difficulty: "Medium",
     explanation:
@@ -887,10 +906,10 @@ const questionsDatabase = [
     question:
       "Which HTML tag is used to specify a resource hint that tells the browser to download a resource in the background for future use?",
     options: [
-      "<link rel='prefetch'>",
-      "<link rel='preload'>",
-      "<meta name='prefetch'>",
-      "<script async>",
+      "&lt;link rel='prefetch'&gt;",
+      "&lt;link rel='preload'&gt;",
+      "&lt;meta name='prefetch'&gt;",
+      "&lt;script async&gt;",
     ],
     correctIndex: 0,
     difficulty: "Hard",
